@@ -1,13 +1,13 @@
 {
   "schema_version": "agentmaurice.skill/v2",
   "name": "agentmaurice",
-  "version": "2.0.44",
+  "version": "2.0.45",
   "contract_bundle_sha256": "781642b0dd961739c8051c117259544e0f410b4cdd70f7555d3551c956c2d0c9",
-  "content_hash": "321d0a7d8b8441a80a5b07f73f4abd47fdb20d9bccec2526a0d0dc226dc5dc24",
+  "content_hash": "c889dfe6a305fd40a6f77d4527024a5143b5ba8f3c51c948b9ece9e1e78fee4e",
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "cc75e4fbfd22313be9762ee6370f426e016e5462c9d1d3def9229841ec70320c"
+      "sha256": "5a219546e01b073b98b298e55afc60d34875722866f1acdd62afea34dc069c70"
     },
     {
       "path": "agents/openai.yaml",
@@ -35,7 +35,7 @@
     },
     {
       "path": "references/expert-operations.md",
-      "sha256": "a0febf923c6e56da5f3e667943ace2445068fbd0a9b3b6789ee4b054e9b1fbc5"
+      "sha256": "d26d3839ec718ceba00f5b3aac9681c247400336c77f1b79ca4df71e97be8e36"
     },
     {
       "path": "references/frontdoor.md",
