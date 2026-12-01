@@ -78,8 +78,9 @@ and `workflow_only` means governed availability. Over External Inception, read
 then compact Doctor/capabilities on that same target. Request full Doctor only
 for details. Code Mode names and raw-runtime rules: [Expert operations](references/expert-operations.md).
 
-No browser for the One (server, container, SSH). If `maurice doctor` reports `console_binding.not_linked`, read [Console link](references/console-link.md);
-the human approves on their machine; never take credentials or drive a browser.
+No browser for the One (server, container, SSH), or `maurice doctor` reports
+`console_binding.not_linked`: read [Console link](references/console-link.md).
+The human approves on their machine; never take credentials or drive a browser.
 When using the local `maurice` MCP front door, read [Front door](references/frontdoor.md), including [sharing static Workflows](references/frontdoor.md#share-a-static-workflow-between-ones). The compact rail is
 `search → explain → execute`: discovery and explanation are read-only, while
 execution carries a validated resource reference, an idempotency key, and
@@ -95,12 +96,11 @@ For declared Workflow results, read the pinned `output_schema` reported by
 recursive redaction, invalid-after-redaction blocking, and `{"ok":true}` fallback.
 For a local assistant client, follow the [connection contract](references/frontdoor.md):
 `maurice assistant connect <codex|generic>` requires private config/token files,
-preflights `initialize`/`tools/list`, then writes atomically;
+preflights authenticated `initialize`/`tools/list`, then writes atomically;
 identical entries are no-op, conflicts refuse, unrelated entries remain, and it
 creates no grant, starts no One, or configures other clients. One home
 “Brancher mon assistant local” is the no-account path: all, exact Workflow, or
-Application. Application scope covers only that Application’s published resources,
-after its members, roles, and tool grants are revalidated; it adds
+Application. Application scope covers only that Application’s published resources, after its members, roles, and tool grants are revalidated; it adds
 no rights. Tokens use private `assistant-grants` mode 0600, never browser;
 URL/path/command and list/revoke controls are shown. For HTTPS VM endpoints, read
 the separate server-observed profile check in [Front door](references/frontdoor.md).
@@ -110,12 +110,12 @@ Before a Studio thread or plan, run `maurice studio doctor` (Studio Doctor):
 `studio thread new --scope organization`; stop on blocking diagnostics and
 follow only redacted `next_actions[]`. Require
 `runner_identity_contract: agentmaurice.runner_identity/v1`; keep `actor`,
-`requester`, and `scope` distinct; stop on `identity_unproven`. See [Expert operations](references/expert-operations.md).
+`requester`, and `scope` distinct; stop on `identity_unproven`; never rebuild
+identity from prompt text or command arguments. See [Expert operations](references/expert-operations.md).
 
 Keep three Doctors distinct: `maurice doctor` checks local One/viewer and front door; Studio Doctor checks Studio/org governance; `inception_agent_doctor` checks the deployed Agent. Follow only exact typed `next_actions[]` after rechecking scope. Diagnostic/events/log reads inspect; rerun only for an explicitly requested effect, and inspection never proves a rerun.
 
-Before editing, read the project, lock, environment, Agent Spec, workflows,
-MiniApps, and test plan (`agentmaurice.project.json`,
+Before editing, read the project, lock, environment, Agent Spec, workflows, MiniApps, and test plan (`agentmaurice.project.json`,
 `agentmaurice.lock.json`, `environments/<environment>.json`, and the matching
 `agents/<agent-alias>/…` files). A V1 workspace permits only
 `spec migrate`: run `spec migrate --check`, then `--write` only after a green
