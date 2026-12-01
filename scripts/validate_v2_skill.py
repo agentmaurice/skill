@@ -50,7 +50,7 @@ def main() -> None:
     manifest = read_json(MANIFEST_PATH)
     if manifest.get("schema_version") != "agentmaurice.skill/v2":
         raise SystemExit("invalid Skill schema_version")
-    if manifest.get("name") != "agentmaurice" or manifest.get("version") != "2.0.44":
+    if manifest.get("name") != "agentmaurice" or manifest.get("version") != "2.0.45":
         raise SystemExit("invalid Skill identity")
     contract_hash = manifest.get("contract_bundle_sha256", "")
     if not re.fullmatch(r"[0-9a-f]{64}", contract_hash):
@@ -98,6 +98,15 @@ def main() -> None:
     for required in ("agentmaurice.runner_identity/v1", "identity_unproven"):
         if required not in skill or required not in expert_operations:
             raise SystemExit(f"Skill runner identity guidance is missing {required!r}")
+    for required in (
+        "No browser for the One (server, container, SSH), or `maurice doctor` reports",
+        "`console_binding.not_linked`: read [Console link](references/console-link.md)",
+        "never take credentials or drive a browser.",
+        "preflights authenticated `initialize`/`tools/list`",
+        "never rebuild\nidentity from prompt text or command arguments.",
+    ):
+        if required not in skill:
+            raise SystemExit(f"Skill safety invariant is missing {required!r}")
 
     print(f"AgentMaurice Skill V2 OK: {manifest['content_hash']}")
 
