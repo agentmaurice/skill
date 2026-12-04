@@ -7,5 +7,45 @@
     "name": "Prospects",
     "description": "Exemple borné sans écriture métier",
     "instructions": "Analyser une liste déjà classée puis produire le récapitulatif structuré."
-  }
+  },
+  "mcp_requirements": [
+    {
+      "registry_name": "brain",
+      "required_tools": [
+        "brain.search.keyword"
+      ]
+    }
+  ],
+  "reliability_commitments": [
+    {
+      "key": "classify-within-day",
+      "mission": "Classer chaque liste de prospects reçue sous un jour.",
+      "eligibility": "Toute liste de vingt prospects au plus déjà présente dans la base.",
+      "trigger": {
+        "kind": "on_demand"
+      },
+      "deadline": {
+        "value": 1,
+        "unit": "days"
+      },
+      "evidence_reader": {
+        "registry_name": "brain",
+        "tool": "brain.search.keyword"
+      },
+      "exceptions": [
+        {
+          "code": "list-too-long",
+          "description": "Liste de plus de vingt prospects, non évaluable."
+        }
+      ],
+      "probe": {
+        "workflow_id": "analyze-prospects",
+        "version": "1"
+      },
+      "cadence": {
+        "value": 1,
+        "unit": "days"
+      }
+    }
+  ]
 }

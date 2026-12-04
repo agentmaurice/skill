@@ -2,7 +2,7 @@
 
 > Généré par `tools/contract_tool.py`. Ne pas modifier à la main.
 
-Bundle SHA-256 : `781642b0dd961739c8051c117259544e0f410b4cdd70f7555d3551c956c2d0c9`
+Bundle SHA-256 : `bd41d1065ee22682aa01089e0ae7af0f93c613babe22a8d92a3134e97e32b133`
 
 Charge le schéma ou l'exemple exact avec `maurice spec schema <contrat>` et
 `maurice spec example <contrat>`. Les copies ci-dessous sont validées à chaque génération.

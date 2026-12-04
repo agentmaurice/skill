@@ -49,6 +49,9 @@
             }
           ]
         }
+      ],
+      "commitment_keys": [
+        "classify-within-day"
       ]
     }
   ]
