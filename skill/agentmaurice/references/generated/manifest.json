@@ -1,9 +1,9 @@
 {
-  "contract_bundle_sha256": "bd41d1065ee22682aa01089e0ae7af0f93c613babe22a8d92a3134e97e32b133",
+  "contract_bundle_sha256": "1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85",
   "files": [
     {
       "path": "agent-spec-v2.generated.md",
-      "sha256": "920f0de61d17a2c68f63d115d013af211c0d7cbe42ebf6c58105e5ece3344ca4"
+      "sha256": "0753ccd0372a5133034fceccaf5c717e1d99464d67b97efd8fc6465455bd9619"
     },
     {
       "path": "bounded-prospects/README.md",
