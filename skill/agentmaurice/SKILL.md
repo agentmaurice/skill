@@ -105,8 +105,7 @@ no rights. Tokens use private `assistant-grants` mode 0600, never browser;
 URL/path/command and list/revoke controls are shown. For HTTPS VM endpoints, read
 the separate server-observed profile check in [Front door](references/frontdoor.md).
 Before relying on it, run Doctor with both MCP options and read `mcp_frontdoor.checked`/`mcp_frontdoor.ok`; this proves catalogue reachability, not Application-scope qualification.
-Before a Studio thread or plan, run `maurice studio doctor` (Studio Doctor):
-`maurice studio doctor … --json`. Organization builders run it before
+Before a Studio thread or plan, run Studio Doctor (`maurice studio doctor … --json`). Organization builders run it before
 `studio thread new --scope organization`; stop on blocking diagnostics and
 follow only redacted `next_actions[]`. Require
 `runner_identity_contract: agentmaurice.runner_identity/v1`; keep `actor`,
@@ -114,6 +113,7 @@ follow only redacted `next_actions[]`. Require
 identity from prompt text or command arguments. See [Expert operations](references/expert-operations.md).
 
 Keep three Doctors distinct: `maurice doctor` checks local One/viewer and front door; Studio Doctor checks Studio/org governance; `inception_agent_doctor` checks the deployed Agent. Follow only exact typed `next_actions[]` after rechecking scope. Diagnostic/events/log reads inspect; rerun only for an explicitly requested effect, and inspection never proves a rerun.
+For reliability (what an Agent promises, what is measured, incidents), read [Reliability](references/reliability.md): a tool catalogue never proves a verification.
 
 Before editing, read the project, lock, environment, Agent Spec, workflows, MiniApps, and test plan (`agentmaurice.project.json`,
 `agentmaurice.lock.json`, `environments/<environment>.json`, and the matching
