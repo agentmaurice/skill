@@ -1,13 +1,13 @@
 {
   "schema_version": "agentmaurice.skill/v2",
   "name": "agentmaurice",
-  "version": "2.0.46",
+  "version": "2.0.47",
   "contract_bundle_sha256": "1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85",
-  "content_hash": "4f6d0a2c4f6cc9645709a57cc5814b7d8c8de2c6c0245441361ecbd8eecc06f4",
+  "content_hash": "1057983d5942d5eef2efc5ef12527cb37d6e0131113e8f46b9ee7198228065a6",
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "47d365573b66304e8a98d99c8c52dfe89fc2d027bbf027569a41ade441f35616"
+      "sha256": "8d7f732746d9d6885b2f3abf2f082a197d28a9028915a9896c3c88217d103adf"
     },
     {
       "path": "agents/openai.yaml",
@@ -144,6 +144,10 @@
     {
       "path": "references/modules.md",
       "sha256": "0f97a8b746ab25e2a3d48655610423a184d6b687ac845950244fb47431e3e8de"
+    },
+    {
+      "path": "references/reliability.md",
+      "sha256": "1840c77f2c8e6cd11261e7386f5dc87a5ba0ee96135dd758180e4c33f8e32c99"
     }
   ]
 }
