@@ -181,10 +181,10 @@ Do not run `spec approve` with the code-agent credential. After a distinct human
 the persisted plan, rerun the same deploy. Exit 3 requires pull, merge/rebase,
 commit, and redeploy. Success is a green verify before the lock is written.
 
-After a MiniApp deploy, `spec verify` and `maurice doctor` do not prove the page
-works: follow the launch/debug loop in [App delivery](references/app-delivery.md)
-from the Maurice home page. A missing control or failed action is a failed
-delivery and requires a spec repair.
+After a MiniApp deploy, `spec verify` and `maurice doctor` do not prove the page works: follow the launch/debug loop in [App delivery](references/app-delivery.md) from One home.
+For Workflow failures, run `maurice workflow execution inspect|events|trace`, fix spec, `spec check`, commit, `spec deploy` and `spec verify`.
+For reliability (`maurice reliability status|incidents|repairs|improvements`), sessions/jobs (`maurice sessions inspect`, `maurice job`, `maurice client-mcp-stdio`, `maurice home link`),
+and Home-aligned settings (`maurice settings llm|runtime|external-access|skills|rag-parsers|mcp`), see [Reliability](references/reliability.md) and [Expert operations](references/expert-operations.md).
 
 ## Find models, connectors, and request secrets
 Before writing `llm_model` or naming a service, query the live catalog; do not

@@ -6,12 +6,21 @@ inspect the public MCP surface, or execute an authorized resource through
 
 ## Public rail
 
-The front door is the MCP server `maurice` with exactly three public tools:
+The front door is the MCP server `maurice` with three core public tools:
 
 ```text
 maurice.search
 maurice.explain
 maurice.execute
+```
+
+When cross-One peer delegation (`remote_workflow_call`) is enabled, the front
+door also exposes three peer-Workflow extension tools:
+
+```text
+maurice.peer_workflows
+maurice.peer_workflow_call
+maurice.peer_workflow_status
 ```
 
 Use `search` to discover only references visible to the bearer. Use `explain`
@@ -280,17 +289,20 @@ Applications. This no-account path is distinct from the Hanko path below.
 
 The creation form lists the authorized operations explicitly. Omitted `effects`
 keeps the existing `workflow_run` default; old grants gain no new effect.
-`--effects workflow_run,approve_plan,expense_note` selects only the named
-operations. Local grants use `personal` approval only. An exact Workflow or
+`--effects workflow_run,approve_plan,expense_note,remote_workflow_call` selects
+only the named operations (`remote_workflow_call` authorizes invoking published
+peer Workflows across Ones). Local grants use `personal` approval only. An exact Workflow or
 Application scope cannot silently become a Studio authoring scope.
 For `expense_note`, require finite positive `--max-effects`, positive
 `--expense-per-use-max-minor` (at most 1000000000), and
 `--expense-currency EUR` (three uppercase letters). Minor units are explicit:
 100 EUR minor units means one euro. Recording a note never makes a payment.
 The generic `request:approve_plan` cannot stand in for the native plan adapter.
-`request:oauth_connect` and `request:secret_input` currently refuse execution
-without an attested collector; discovering their type grants no collection
-permission. Do not claim those providers are connected.
+`request:secret_input` supports `--secret-ref` (to target an explicit secret
+reference) and `--concierge` (to route collection through the attested concierge
+surface); never pass or echo raw secret values. `request:oauth_connect` still
+refuses execution without an attested collector; discovering its type grants no
+collection permission. Do not claim those providers are connected.
 All selected effects share the quota; discovery/read-only permission creates
 no execution capability. Never create another grant to evade a spent budget.
 
@@ -346,6 +358,20 @@ For another node of the same account, omit `--organization-workflow`, preview
 with `--preview --json` and confirm with `--expected-capability-ref <capability-ref>
 --confirmation-ref <confirmation-ref>`. Re-preview and review any change. A
 Workflow publication does not grant an assistant permission to invoke it.
+
+An assistant authorized with the `remote_workflow_call` effect uses the three
+front-door extension tools: `maurice.peer_workflows` to list published remote
+Workflows visible to its grant, `maurice.peer_workflow_call` to invoke a
+published peer Workflow, and `maurice.peer_workflow_status` to check the remote
+execution status.
+
+To manage scoped service delegations on the front door explicitly, use:
+
+```bash
+maurice frontdoor services-delegation issue ...
+maurice frontdoor services-delegation inspect ...
+maurice frontdoor services-delegation revoke ...
+```
 
 ## Bounded Doctor check
 
