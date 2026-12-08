@@ -206,7 +206,7 @@ func (c *connector) call(method string, raw json.RawMessage) (any, error) {
 		if err != nil {
 			return toolErrorResult(err), nil
 		}
-		if p.Name == "maurice.search" || p.Name == "maurice.explain" || p.Name == "maurice.execute" {
+		if isValidRemoteToolName(p.Name) {
 			return v, nil
 		}
 		return toolResult(v), nil
@@ -222,6 +222,36 @@ func toolResult(v any) map[string]any {
 func toolErrorResult(err error) map[string]any {
 	code := safeRemoteCode(strings.SplitN(err.Error(), ":", 2)[0])
 	return map[string]any{"content": []map[string]string{{"type": "text", "text": err.Error()}}, "structuredContent": map[string]any{"code": code, "message": err.Error()}, "isError": true}
+}
+
+func isLocalTool(name string) bool {
+	switch name {
+	case "maurice.connection_status", "maurice.connect", "maurice.connection_check", "maurice.disconnect":
+		return true
+	default:
+		return false
+	}
+}
+
+func isValidRemoteToolName(name string) bool {
+	if isLocalTool(name) || !strings.HasPrefix(name, "maurice.") {
+		return false
+	}
+	suffix := strings.TrimPrefix(name, "maurice.")
+	if suffix == "" || len(suffix) > 64 {
+		return false
+	}
+	if suffix[0] == '.' || suffix[len(suffix)-1] == '.' || strings.Contains(suffix, "..") {
+		return false
+	}
+	for i := 0; i < len(suffix); i++ {
+		ch := suffix[i]
+		if (ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || ch == '_' || ch == '-' || ch == '.' {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 func localTools() []map[string]any {
@@ -258,7 +288,19 @@ func (c *connector) toolsList() (any, error) {
 	if err := json.Unmarshal(remote.Result, &obj); err != nil {
 		return nil, errors.New("invalid_tools_list")
 	}
-	return map[string]any{"tools": append(t, obj.Tools...)}, nil
+	seen := make(map[string]struct{}, len(obj.Tools))
+	for _, tool := range obj.Tools {
+		name, _ := tool["name"].(string)
+		if !isValidRemoteToolName(name) {
+			continue
+		}
+		if _, dup := seen[name]; dup {
+			continue
+		}
+		seen[name] = struct{}{}
+		t = append(t, tool)
+	}
+	return map[string]any{"tools": t}, nil
 }
 
 func (c *connector) toolCall(name string, args json.RawMessage) (any, error) {
@@ -283,7 +325,10 @@ func (c *connector) toolCall(name string, args json.RawMessage) (any, error) {
 		return c.check()
 	case "maurice.disconnect":
 		return c.disconnect()
-	case "maurice.search", "maurice.explain", "maurice.execute":
+	default:
+		if !isValidRemoteToolName(name) {
+			return nil, errors.New("tool_not_found")
+		}
 		unlock, err := acquireStateLock(c.stateDir)
 		if err != nil {
 			return nil, err
@@ -314,8 +359,6 @@ func (c *connector) toolCall(name string, args json.RawMessage) (any, error) {
 			c.revokeOnGrantInvalid(failure)
 		}
 		return value, nil
-	default:
-		return nil, errors.New("tool_not_found")
 	}
 }
 
@@ -601,19 +644,24 @@ func (c *connector) proveConnection() (any, error) {
 	var cat struct {
 		Tools []map[string]any `json:"tools"`
 	}
-	if json.Unmarshal(tools.Result, &cat) != nil || len(cat.Tools) != 3 {
+	if json.Unmarshal(tools.Result, &cat) != nil || len(cat.Tools) < 3 {
 		return nil, errors.New("invalid_remote_tools_catalog")
 	}
 	seen := map[string]bool{}
 	for _, tool := range cat.Tools {
 		name, ok := tool["name"].(string)
-		if !ok || (name != "maurice.search" && name != "maurice.explain" && name != "maurice.execute") || seen[name] {
+		if !ok || !isValidRemoteToolName(name) || seen[name] {
 			return nil, errors.New("invalid_remote_tools_catalog")
 		}
 		if _, ok := tool["inputSchema"].(map[string]any); !ok {
 			return nil, errors.New("invalid_remote_tools_schema")
 		}
 		seen[name] = true
+	}
+	for _, required := range []string{"maurice.search", "maurice.explain", "maurice.execute"} {
+		if !seen[required] {
+			return nil, errors.New("invalid_remote_tools_catalog")
+		}
 	}
 	value, err := c.remoteTool("maurice.search", json.RawMessage(`{"query":""}`))
 	if err == nil {

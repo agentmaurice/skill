@@ -317,6 +317,23 @@ Capture result, logs, trace, duration, token/cost usage, and resource revision
 when available. Keep raw discovery documents and secret-bearing headers out of
 user-facing output.
 
+### Extended introspection and Home-aligned configuration
+
+External Inception exposes additional read-only introspection tools for deep
+diagnosis:
+- `inception_trace_timeline`: inspect the step-by-step execution trace timeline;
+- `inception_observability_query`: run bounded observability queries over runtime telemetry;
+- `inception_session_inspect`: inspect an Agent session (mirrored on the CLI by
+  `maurice sessions inspect`, alongside `maurice workflow execution inspect|events|trace`).
+
+For CLI configuration aligned with Maurice Home surfaces:
+- `maurice settings llm|runtime|external-access|skills|rag-parsers` configures an
+  Agent's LLM, runtime, external access, skills, and RAG parsers;
+- `maurice settings mcp instances|grants` inspects and manages MCP server instances and grants.
+
+Keep managed Agents on the reviewed Agent Spec rail and never pass raw secrets
+on the command line or in manifests.
+
 ## Workflow LLM transport
 
 Treat the Doctor `recipe_usage_rules.llm_call` block as the source of truth.

@@ -184,6 +184,171 @@ func TestStatePermissions(t *testing.T) {
 	}
 }
 
+func TestRemoteToolRelayAndSecurityValidation(t *testing.T) {
+	dir := privateTestDir(t)
+	var called []string
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var q rpcRequest
+		if err := json.NewDecoder(r.Body).Decode(&q); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		switch q.Method {
+		case "initialize":
+			_ = json.NewEncoder(w).Encode(map[string]any{"jsonrpc": "2.0", "id": q.ID, "result": map[string]any{"protocolVersion": "2025-06-18"}})
+		case "tools/list":
+			_ = json.NewEncoder(w).Encode(map[string]any{"jsonrpc": "2.0", "id": q.ID, "result": map[string]any{"tools": []any{
+				map[string]any{"name": "maurice.search", "inputSchema": map[string]any{"type": "object"}},
+				map[string]any{"name": "maurice.explain", "inputSchema": map[string]any{"type": "object"}},
+				map[string]any{"name": "maurice.execute", "inputSchema": map[string]any{"type": "object"}},
+				map[string]any{"name": "maurice.peer_workflows", "inputSchema": map[string]any{"type": "object"}},
+				map[string]any{"name": "maurice.peer_workflow_call", "inputSchema": map[string]any{"type": "object"}},
+				map[string]any{"name": "maurice.peer_workflow_status", "inputSchema": map[string]any{"type": "object"}},
+			}}})
+		case "tools/call":
+			var p struct {
+				Name      string          `json:"name"`
+				Arguments json.RawMessage `json:"arguments"`
+			}
+			_ = json.Unmarshal(q.Params, &p)
+			called = append(called, p.Name)
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"jsonrpc": "2.0",
+				"id":      q.ID,
+				"result": map[string]any{
+					"content":           []any{map[string]any{"type": "text", "text": `{"tool":"` + p.Name + `"}`}},
+					"structuredContent": map[string]any{"tool": p.Name},
+				},
+			})
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+
+	c := &connector{
+		client:   "codex",
+		stateDir: dir,
+		st: state{
+			Version:   stateVersion,
+			Client:    "codex",
+			Origin:    server.URL,
+			Endpoint:  server.URL + "/mcp/maurice",
+			GrantID:   "g1",
+			Token:     "secret-token",
+			ExpiresAt: "2099-01-01T00:00:00Z",
+		},
+	}
+	if err := c.saveLocked(); err != nil {
+		t.Fatal(err)
+	}
+
+	// proveConnection must accept the 3 core tools plus peer_workflow extension tools.
+	if _, err := c.check(); err != nil {
+		t.Fatalf("proveConnection failed with extended catalog: %v", err)
+	}
+
+	// Every core and peer_workflow tool must be relayed without double-wrapping.
+	wantTools := []string{
+		"maurice.search",
+		"maurice.explain",
+		"maurice.execute",
+		"maurice.peer_workflows",
+		"maurice.peer_workflow_call",
+		"maurice.peer_workflow_status",
+	}
+	called = nil
+	for _, name := range wantTools {
+		raw, _ := json.Marshal(map[string]any{"name": name, "arguments": map[string]any{}})
+		res, err := c.call("tools/call", raw)
+		if err != nil {
+			t.Fatalf("tools/call %s returned rpc error: %v", name, err)
+		}
+		obj, ok := res.(map[string]any)
+		if !ok {
+			t.Fatalf("tools/call %s unexpected type: %T", name, res)
+		}
+		if isErr, _ := obj["isError"].(bool); isErr {
+			t.Fatalf("tools/call %s returned tool error: %#v", name, obj)
+		}
+		sc, ok := obj["structuredContent"].(map[string]any)
+		if !ok || sc["tool"] != name {
+			t.Fatalf("tools/call %s unexpected structuredContent (possible double-wrap): %#v", name, obj)
+		}
+	}
+	if len(called) != len(wantTools) {
+		t.Fatalf("expected %d remote calls, got %d (%v)", len(wantTools), len(called), called)
+	}
+
+	// Out-of-scope and malformed tool names must be rejected locally without hitting the server.
+	called = nil
+	for _, bad := range []string{
+		"evil.tool",
+		"other.peer_workflows",
+		"maurice.",
+		"maurice.search/../etc",
+		"maurice.foo..bar",
+		"maurice.UPPER",
+		"maurice.bad name",
+	} {
+		if _, err := c.toolCall(bad, json.RawMessage(`{}`)); err == nil || err.Error() != "tool_not_found" {
+			t.Fatalf("expected tool_not_found for %q, got %v", bad, err)
+		}
+	}
+	if _, err := c.toolCall("", json.RawMessage(`{}`)); err == nil || err.Error() != "tool_not_found" {
+		t.Fatalf("expected tool_not_found for empty tool name, got %v", err)
+	}
+	if len(called) != 0 {
+		t.Fatalf("rejected tools triggered remote calls: %v", called)
+	}
+}
+
+func TestProveConnectionRejectsDisallowedRemoteToolNames(t *testing.T) {
+	for _, badName := range []string{"evil.tool", "maurice.connect"} {
+		t.Run(badName, func(t *testing.T) {
+			dir := privateTestDir(t)
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				var q rpcRequest
+				_ = json.NewDecoder(r.Body).Decode(&q)
+				w.Header().Set("Content-Type", "application/json")
+				switch q.Method {
+				case "initialize":
+					_ = json.NewEncoder(w).Encode(map[string]any{"jsonrpc": "2.0", "id": q.ID, "result": map[string]any{"protocolVersion": "2025-06-18"}})
+				case "tools/list":
+					_ = json.NewEncoder(w).Encode(map[string]any{"jsonrpc": "2.0", "id": q.ID, "result": map[string]any{"tools": []any{
+						map[string]any{"name": "maurice.search", "inputSchema": map[string]any{"type": "object"}},
+						map[string]any{"name": "maurice.explain", "inputSchema": map[string]any{"type": "object"}},
+						map[string]any{"name": "maurice.execute", "inputSchema": map[string]any{"type": "object"}},
+						map[string]any{"name": badName, "inputSchema": map[string]any{"type": "object"}},
+					}}})
+				}
+			}))
+			defer server.Close()
+
+			c := &connector{
+				client:   "codex",
+				stateDir: dir,
+				st: state{
+					Version:   stateVersion,
+					Client:    "codex",
+					Origin:    server.URL,
+					Endpoint:  server.URL + "/mcp/maurice",
+					GrantID:   "g1",
+					Token:     "secret-token",
+					ExpiresAt: "2099-01-01T00:00:00Z",
+				},
+			}
+			if err := c.saveLocked(); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := c.check(); err == nil || err.Error() != "invalid_remote_tools_catalog" {
+				t.Fatalf("expected invalid_remote_tools_catalog for %q, got %v", badName, err)
+			}
+		})
+	}
+}
+
 func privateTestDir(t *testing.T) string {
 	t.Helper()
 	dir, err := resolveStateDir("codex", filepath.Join(t.TempDir(), "state"))

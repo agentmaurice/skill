@@ -3,11 +3,11 @@
   "name": "agentmaurice",
   "version": "2.0.47",
   "contract_bundle_sha256": "1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85",
-  "content_hash": "1057983d5942d5eef2efc5ef12527cb37d6e0131113e8f46b9ee7198228065a6",
+  "content_hash": "5f6cc0b85950e502c652ca238eddb356ccf1cb60b79c0e5712963a08b826a3f5",
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "8d7f732746d9d6885b2f3abf2f082a197d28a9028915a9896c3c88217d103adf"
+      "sha256": "c61e327c38d982498ad6fec979778787527ac4286d2643a334ec5f886dadee55"
     },
     {
       "path": "agents/openai.yaml",
@@ -35,11 +35,11 @@
     },
     {
       "path": "references/expert-operations.md",
-      "sha256": "d26d3839ec718ceba00f5b3aac9681c247400336c77f1b79ca4df71e97be8e36"
+      "sha256": "40fb6b7dd4b3086f054c8cd9fb68c59b3a451eacb9087bc01ce707be26eea26e"
     },
     {
       "path": "references/frontdoor.md",
-      "sha256": "cc5ab79dc463cca4a4be5a58f90b6e9b189cb9bca9db45fba8aa1e3c5f1be7d2"
+      "sha256": "e233174f440d26aa4892d7335dd3e208367634f69a2bb202ad562784a8ed12f6"
     },
     {
       "path": "references/frontend-starter.md",
@@ -147,7 +147,7 @@
     },
     {
       "path": "references/reliability.md",
-      "sha256": "1840c77f2c8e6cd11261e7386f5dc87a5ba0ee96135dd758180e4c33f8e32c99"
+      "sha256": "d5bc483b0b5520dfb0369d1f78ea5ee8b7d4152f08330dc1ac31f00dd6b85b8e"
     }
   ]
 }
