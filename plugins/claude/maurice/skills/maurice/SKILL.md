@@ -19,7 +19,7 @@ Toute action qui parle à une instance Maurice, un deployment, une Application o
 doit nommer sa cible. Conserve la référence complète renvoyée par la
 découverte ; ne déduis jamais une cible depuis son nom affiché.
 
-- `--context <name>` désigne explicitement un contexte MauriceCLI pour un
+- `--context <name>` désigne explicitement un contexte de la CLI `maurice` pour un
   appel. Le raccourci conversationnel `/maurice:maurice use <name>` doit être
   traduit en `--context <name>` sur l'appel suivant ; `maurice use` n'accepte
   pas de nom positionnel. N'exécute pas `maurice context use <name>` sans
@@ -161,3 +161,8 @@ publique validée, sans credential. Après une création d’Agent ayant déjà
 initialisé sa Spec, préférer `maurice build pull` / `maurice_build_pull` à une
 seconde initialisation. Un dossier vide exige `agent_id`, `agent_alias` et
 `env` explicites ; le serveur fournit les fichiers et leur classification.
+
+Les exemples X1/X4 testables pour Codex et Claude Code, le choix entre front
+door, Builder et délégation Application, ainsi que la reprise d’un Job sont
+dans `docs/qualification/AGENT-2506-x1-x4.md` du dépôt source. La présence de
+ce guide ne constitue pas une qualification runtime.

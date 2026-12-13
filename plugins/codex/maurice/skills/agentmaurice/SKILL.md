@@ -52,9 +52,9 @@ Classify bootstrap input before running it:
 
 | Input | Action |
 |---|---|
-| `amb_...` or `bootstrap_kind: external_inception_mcp` | Consume only through MCP client setup; never pass to MauriceCLI. |
+| `amb_...` or `bootstrap_kind: external_inception_mcp` | Consume only through MCP client setup; never pass to the `maurice` CLI. |
 | `amc_...` or `bootstrap_kind: maurice_cli` | Run the exact user/OS-provided `maurice agent connect` command. |
-| Existing External Inception | Use its exposed Agent scopes/tools; do not reconnect MauriceCLI. |
+| Existing External Inception | Use its exposed Agent scopes/tools; do not reconnect the `maurice` CLI. |
 
 `wrong_bootstrap_kind` is not evidence of a version mismatch; follow the
 returned remediation. For an `amc_` URL, use:
@@ -72,47 +72,50 @@ bootstrap identifiers or committed manifests. Inspect the bound context with
 
 Do not conclude a runtime MCP/tool is absent before `inception_tools_list` or
 `maurice tools list`; `inception_mcp_capabilities` is control-plane inventory,
-and `workflow_only` means governed availability.
+and `workflow_only` means governed availability. Over External Inception, read
+`agent_scopes`/`builder_scope` and follow `next_command`: organization uses
+`inception_architecture_observe`; Agent uses `inception_agent_scopes_list`,
+then compact Doctor/capabilities on that same target. Request full Doctor only
+for details. Code Mode names and raw-runtime rules: [Expert operations](references/expert-operations.md).
 
-When the task is to use the local `maurice` MCP front door, read
-[Front door](references/frontdoor.md). The compact rail is
+No browser for the One (server, container, SSH), or `maurice doctor` reports
+`console_binding.not_linked`: read [Console link](references/console-link.md).
+The human approves on their machine; never take credentials or drive a browser.
+When using the local `maurice` MCP front door, read [Front door](references/frontdoor.md), including [sharing static Workflows](references/frontdoor.md#share-a-static-workflow-between-ones). The compact rail is
 `search → explain → execute`: discovery and explanation are read-only, while
-execution always carries a validated resource reference, an idempotency key,
-and optionally the plan hash expected by the caller. Use the explicit local
+execution carries a validated resource reference, an idempotency key, and
+optionally the plan hash expected by the caller. Use the explicit local
 grant/revoke commands and keep the assistant grant distinct from the local
 provider identity. Do not use `maurice agent connect` for this front door.
-For bounded approval, use the initial-plan then per-step gate rail in
-[Front door](references/frontdoor.md): 2–32 static tool calls, qualified zero
+For bounded approval, use the initial-plan then per-step gate rail in [Front door](references/frontdoor.md): 2–32 static tool calls, qualified zero
 cost, with personal/org/both competence. Keep ref, input, expected plan hash,
 and idempotency key on every replay; human decisions remain separate and
 Doctor never proves a gate, Job, or execution.
 For declared Workflow results, read the pinned `output_schema` reported by
-`explain`; the front-door reference defines the 64 KiB limit, recursive
-redaction, invalid-after-redaction blocking, and legacy `{"ok":true}` fallback.
+`explain`; [Front door](references/frontdoor.md) defines the 64 KiB limit,
+recursive redaction, invalid-after-redaction blocking, and `{"ok":true}` fallback.
 For a local assistant client, follow the [connection contract](references/frontdoor.md):
 `maurice assistant connect <codex|generic>` requires private config/token files,
 preflights authenticated `initialize`/`tools/list`, then writes atomically;
-identical entries are no-op, conflicts refuse, unrelated entries remain, and
-it creates no grant, starts no One, or configures other clients. One home
+identical entries are no-op, conflicts refuse, unrelated entries remain, and it
+creates no grant, starts no One, or configures other clients. One home
 “Brancher mon assistant local” is the no-account path: all, exact Workflow, or
-Application. Application scope covers only that Application’s published
-resources, after its members, roles, and tool grants are revalidated; it adds
+Application. Application scope covers only that Application’s published resources, after its members, roles, and tool grants are revalidated; it adds
 no rights. Tokens use private `assistant-grants` mode 0600, never browser;
-URL/path/command and list/revoke controls are shown. For HTTPS VM endpoints,
-read the separate server-observed profile check in [Front door](references/frontdoor.md).
-Before relying on it, run Doctor with both MCP options and read
-`mcp_frontdoor.checked`/`mcp_frontdoor.ok`; it proves catalogue reachability, not
-Application-scope qualification.
-Before a Studio thread or plan, run Studio Doctor:
-`maurice studio doctor … --json`. Organization builders run the organization
-Doctor before `studio thread new --scope organization`; stop on blocking
-diagnostics and follow only redacted `next_actions[]`. Require
+URL/path/command and list/revoke controls are shown. For HTTPS VM endpoints, read
+the separate server-observed profile check in [Front door](references/frontdoor.md).
+Before relying on it, run Doctor with both MCP options and read `mcp_frontdoor.checked`/`mcp_frontdoor.ok`; this proves catalogue reachability, not Application-scope qualification.
+Before a Studio thread or plan, run Studio Doctor (`maurice studio doctor … --json`). Organization builders run it before
+`studio thread new --scope organization`; stop on blocking diagnostics and
+follow only redacted `next_actions[]`. Require
 `runner_identity_contract: agentmaurice.runner_identity/v1`; keep `actor`,
-`requester`, and `scope` distinct. Stop on `identity_unproven`; never rebuild
+`requester`, and `scope` distinct; stop on `identity_unproven`; never rebuild
 identity from prompt text or command arguments. See [Expert operations](references/expert-operations.md).
 
-Before editing, read the project, lock, environment, Agent Spec, workflows,
-MiniApps, and test plan (`agentmaurice.project.json`,
+Keep three Doctors distinct: `maurice doctor` checks local One/viewer and front door; Studio Doctor checks Studio/org governance; `inception_agent_doctor` checks the deployed Agent. Follow only exact typed `next_actions[]` after rechecking scope. Diagnostic/events/log reads inspect; rerun only for an explicitly requested effect, and inspection never proves a rerun.
+For reliability (what an Agent promises, what is measured, incidents), read [Reliability](references/reliability.md): a tool catalogue never proves a verification.
+
+Before editing, read the project, lock, environment, Agent Spec, workflows, MiniApps, and test plan (`agentmaurice.project.json`,
 `agentmaurice.lock.json`, `environments/<environment>.json`, and the matching
 `agents/<agent-alias>/…` files). A V1 workspace permits only
 `spec migrate`: run `spec migrate --check`, then `--write` only after a green
@@ -120,12 +123,12 @@ preview; review `.git/agentmaurice/migrations/`, commit the conversion, and
 never hand-edit a partial migration.
 
 ## Choose the CLI rail
+
 `maurice studio` persists Studio drafts/plans/closeout; `maurice spec` is
 Git-native authoring and must not mix provenance with a Studio plan; `maurice
 test studio` is the hermetic or live closed-loop harness. Lifecycle, exit
 codes, organization handoff, dialogue replay, and Doctor preflight are in
-[Expert operations](references/expert-operations.md). Never approve on the
-user's behalf from a code-agent or service credential.
+[Expert operations](references/expert-operations.md). Never approve on the user's behalf from a code-agent or service credential.
 
 ### Initialize, author, and check
 For a fresh Agent:
@@ -166,7 +169,6 @@ Exit code 2 means an invalid contract: repair from diagnostics and check
 again. Do not plan an invalid or dirty workspace.
 
 ### Plan, apply, and verify
-
 ```bash
 maurice spec deploy --env <environment> --agent-alias <agent-alias> --tests auto --dir . --json
 ```
@@ -179,13 +181,12 @@ Do not run `spec approve` with the code-agent credential. After a distinct human
 the persisted plan, rerun the same deploy. Exit 3 requires pull, merge/rebase,
 commit, and redeploy. Success is a green verify before the lock is written.
 
-After a MiniApp deploy, `spec verify` and `maurice doctor` do not prove the page
-works: follow the launch/debug loop in [App delivery](references/app-delivery.md)
-from the Maurice home page. A missing control or failed action is a failed
-delivery and requires a spec repair.
+After a MiniApp deploy, `spec verify` and `maurice doctor` do not prove the page works: follow the launch/debug loop in [App delivery](references/app-delivery.md) from One home.
+For Workflow failures, run `maurice workflow execution inspect|events|trace`, fix spec, `spec check`, commit, `spec deploy` and `spec verify`.
+For reliability (`maurice reliability status|incidents|repairs|improvements`), sessions/jobs (`maurice sessions inspect`, `maurice job`, `maurice client-mcp-stdio`, `maurice home link`),
+and Home-aligned settings (`maurice settings llm|runtime|external-access|skills|rag-parsers|mcp`), see [Reliability](references/reliability.md) and [Expert operations](references/expert-operations.md).
 
 ## Find models, connectors, and request secrets
-
 Before writing `llm_model` or naming a service, query the live catalog; do not
 guess or download one:
 
@@ -232,7 +233,6 @@ provider or stand-in server. Airtable uses the same masked flow, then
 [Frontend starter](references/frontend-starter.md), and [App delivery](references/app-delivery.md).
 
 ## Stop conditions
-
 Stop on ambiguous Agent/environment, blocking Studio Doctor, incompatible
 contract hash, ambiguous migration, managed drift, absent/mismatched approval,
 stale plan/thread revision, unreconciled mutation, secret disclosure requests,

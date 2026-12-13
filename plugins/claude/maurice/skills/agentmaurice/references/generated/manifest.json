@@ -1,9 +1,9 @@
 {
-  "contract_bundle_sha256": "781642b0dd961739c8051c117259544e0f410b4cdd70f7555d3551c956c2d0c9",
+  "contract_bundle_sha256": "1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85",
   "files": [
     {
       "path": "agent-spec-v2.generated.md",
-      "sha256": "84b1c052057236839c738df9f4e439f1ea306828a2441eb47bb6269bf30bd04b"
+      "sha256": "0753ccd0372a5133034fceccaf5c717e1d99464d67b97efd8fc6465455bd9619"
     },
     {
       "path": "bounded-prospects/README.md",
@@ -15,11 +15,11 @@
     },
     {
       "path": "bounded-prospects/agents/prospects/agent-spec.json",
-      "sha256": "8b07c21c7b263535f7b23a7bdd4ec80c9a3bf6b7703b9ae8c9fb3309273b2268"
+      "sha256": "2ab682a6ff0989a42bcc6e97eccf3fabc399cc3d72793f7c930ffd5277fb98bc"
     },
     {
       "path": "bounded-prospects/agents/prospects/tests/test-plan.json",
-      "sha256": "03666b01b66813e97ec341fb263e8fdc2e00ccf1d89599f85de55601c499fae6"
+      "sha256": "8ae9f9464842f10b5e2eff7a4ea38f89b17911e26db28bfffe40a339fbade8fc"
     },
     {
       "path": "bounded-prospects/agents/prospects/workflows/analyze-prospects.json",

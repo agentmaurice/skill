@@ -17,7 +17,27 @@ maurice tools call <exact-tool-name> --input-file ./tool-input.json \
   --idempotency-key "<stable-key>" --json
 ```
 
-From External Inception, use the equivalent read-only tools directly:
+Without a selected deployment, `maurice tools list` returns only the paid
+public Hosted Services catalogue preview: `services_discover_v2` searches it
+and `services_inspect_v2` returns a schema. Both are metadata-only
+(`execution_available: false`), take `--arg key=value` or `--input-file`, and
+refuse `--idempotency-key`. Using a Hosted Service still requires an active
+One-to-Console account link, a supported runtime and credits; never infer it
+from the preview, and re-list after the link changes. An explicit organization,
+deployment, space or session target never falls back to this preview.
+
+`maurice ping --json` checks `/live` on, in order, `--api`, the bound context,
+a configured `api.base_url`, then the local One of the default data directory.
+It never assumes the cloud API and exits non-zero without a target.
+
+From External Inception, resolve scope from bootstrap and follow its
+`next_command`: organization uses `inception_architecture_observe`. Agent uses
+`inception_agent_scopes_list`, then call compact Doctor and capabilities on the
+same target. Code
+Mode exposes `inception_tools_list`, `inception_tools_resolve`,
+`inception_tools_describe`, `inception_search`, and `inception_call`; never pass
+a runtime tool name as `inception_call.tool_name`.
+Then use the scoped read-only/runtime surfaces:
 
 1. `inception_tools_list` for the authoritative runtime inventory;
 2. `inception_tools_resolve` for an intent or capability;
@@ -30,16 +50,21 @@ From External Inception, use the equivalent read-only tools directly:
    `integration_test`; staging and production always require a Workflow;
 7. use `inception_workflow_executions_start_sync` or
    `inception_workflow_executions_start` for an applied Workflow, then inspect
-   it with `inception_workflow_executions_get` and
-   `inception_workflow_executions_logs`;
+   it with `inception_workflow_executions_get`,
+   `inception_workflow_executions_logs`,
+   `inception_workflow_execution_events(execution_id=...)`,
+   `inception_workflow_execution_diagnostic(execution_id=...)`, and
+   `inception_workflow_diagnostics_list(workflow_id=..., cursor=..., limit=...)`;
 8. use `inception_agent_spec_workflow_preview` only for a valid sandbox draft;
 9. otherwise declare the call in a managed Workflow when
    `invocation.workflow.allowed` is true;
 10. report a missing capability only after an explicit `not_found` result.
 
 Do not use `inception_mcp_capabilities` as proof that Memory, Brain, Docstore
-or another runtime MCP is absent. Do not pass runtime tool names directly to
-the generic `inception_call` wrapper.
+or another runtime MCP is absent; only an explicit `not_found` from the
+authoritative runtime inventory proves absence. `inception_workflow_run_observed`
+is the bounded runner for a new validation; diagnostic/events/log reads inspect
+an existing execution and must not silently relaunch it.
 
 Load this reference only for diagnosis, observation, schema discovery, drift,
 or explicitly unmanaged sandbox administration. Managed authoring stays on the
@@ -275,17 +300,39 @@ Do not use direct Workflow or MiniApp administration for a resource whose
 
 For a diagnosis:
 
-1. Confirm the Agent and environment from bootstrap scope.
-2. Read compact capabilities and contract hashes.
-3. Request full Doctor only if the compact warning or failure needs it.
+1. Confirm the Agent, organization and environment from bootstrap
+   `agent_scopes`/`builder_scope` and `inception_agent_scopes_list`.
+2. Read compact `inception_agent_doctor` and capabilities/contract hashes.
+3. Request full Doctor (`full=true`, `format=json|markdown`) only if the
+   compact warning or failure needs observed state, diagnostics, or playbook.
 4. Compare desired component hashes with observed revisions.
 5. Inspect provenance and blocking test results.
 6. Report drift and propose a new plan; never reconcile implicitly.
 
-For runtime observation, use the Workflow or MiniApp invocation surface
-advertised by the bootstrap. Capture result, logs, trace, duration, token/cost
-usage, and resource revision when available. Keep raw discovery documents and
-secret-bearing headers out of user-facing output.
+For runtime observation, use the advertised scoped surface. Follow typed
+`next_actions[]` exactly (including target IDs and commands); do not invent a
+replacement. Use diagnostic/events/logs to inspect an existing execution and
+`inception_workflow_run_observed` only for an explicitly requested new run.
+Capture result, logs, trace, duration, token/cost usage, and resource revision
+when available. Keep raw discovery documents and secret-bearing headers out of
+user-facing output.
+
+### Extended introspection and Home-aligned configuration
+
+External Inception exposes additional read-only introspection tools for deep
+diagnosis:
+- `inception_trace_timeline`: inspect the step-by-step execution trace timeline;
+- `inception_observability_query`: run bounded observability queries over runtime telemetry;
+- `inception_session_inspect`: inspect an Agent session (mirrored on the CLI by
+  `maurice sessions inspect`, alongside `maurice workflow execution inspect|events|trace`).
+
+For CLI configuration aligned with Maurice Home surfaces:
+- `maurice settings llm|runtime|external-access|skills|rag-parsers` configures an
+  Agent's LLM, runtime, external access, skills, and RAG parsers;
+- `maurice settings mcp instances|grants` inspects and manages MCP server instances and grants.
+
+Keep managed Agents on the reviewed Agent Spec rail and never pass raw secrets
+on the command line or in manifests.
 
 ## Workflow LLM transport
 

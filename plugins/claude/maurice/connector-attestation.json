@@ -1,13 +1,13 @@
 {
   "schema": "agentmaurice.connector_distribution/v1",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "files": {
-    "bin/darwin-arm64/maurice-connector": "c51a2015170b1ccc59cc07141960b01f2f735ed0200055c121aa45d6bfc71b0a",
-    "bin/darwin-amd64/maurice-connector": "96b73759e2b1435f86a1e2cd981633cead5b83549c11b6007fa9a2b9be4dbf27",
-    "bin/linux-amd64/maurice-connector": "d6ed6b8e8aad9088a0b943494bca12b50352a6731fb4f5f50124e57a7d7db8c6",
-    "bin/linux-arm64/maurice-connector": "03ac9c01baad06a56514964a9b97ca8aea35a6fc2b90096019a4d9b001e8775c",
-    "bin/windows-amd64/maurice-connector.exe": "68ed6854c74d6a533315c74f2181085a8be085869bdad3dc82254f9d00b1d9e7",
+    "bin/darwin-arm64/maurice-connector": "b776c2c844d2aa60df63d5e3fc2607f947b96d04fd397a40d0b0811bb2f508f0",
+    "bin/darwin-amd64/maurice-connector": "b3289a2f7ff5f54ba885ad333f037d51d30def15850808abe29c5c311fcb14ac",
+    "bin/linux-amd64/maurice-connector": "4dc2b973f4a90f1c4ec54d3abafe31d503edec48664756d35599feedbccbf4f7",
+    "bin/linux-arm64/maurice-connector": "72bdf3c28730e836b932ce74487d63b08be3c8e867b7d9d17f2abeb75d2adc47",
+    "bin/windows-amd64/maurice-connector.exe": "0ce9c2dd177932da4bb013d7a87e78a7f690569a55c7cf045230c0227c0f7c5a",
     "bin/maurice-connector": "a4f34c5bd537086f45b9fe60e74c63dfd8b3ca2b281b6c6fe9fcf429d1f171e5",
-    "bin/maurice-connector.exe": "68ed6854c74d6a533315c74f2181085a8be085869bdad3dc82254f9d00b1d9e7"
+    "bin/maurice-connector.exe": "0ce9c2dd177932da4bb013d7a87e78a7f690569a55c7cf045230c0227c0f7c5a"
   }
 }

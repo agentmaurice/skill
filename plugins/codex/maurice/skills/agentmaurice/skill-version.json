@@ -1,13 +1,13 @@
 {
   "schema_version": "agentmaurice.skill/v2",
   "name": "agentmaurice",
-  "version": "2.0.40",
-  "contract_bundle_sha256": "781642b0dd961739c8051c117259544e0f410b4cdd70f7555d3551c956c2d0c9",
-  "content_hash": "dbcd1b40538d1fab245c76849e4b3a7c371f4b15ff954ef8d60afb34950ad50b",
+  "version": "2.0.47",
+  "contract_bundle_sha256": "1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85",
+  "content_hash": "c80d6790d45e5196eca5f59b7ee79c43a9f84e1f42c47643f631bf6701458f60",
   "files": [
     {
       "path": "SKILL.md",
-      "sha256": "e41ff196fe40dac9775b87b1bbb467bb0c6feef03d3a863567c3ddfe76fbab53"
+      "sha256": "c61e327c38d982498ad6fec979778787527ac4286d2643a334ec5f886dadee55"
     },
     {
       "path": "agents/openai.yaml",
@@ -15,15 +15,19 @@
     },
     {
       "path": "references/agent-spec-v2.md",
-      "sha256": "faace5aa2c56accf40ba28b9c88f2cfd6bd5522b01162c2a6e4a400a232a0917"
+      "sha256": "f8bd5a5d9b74c6ceb5e1b5c40107e12b266490c10ebe1c6a74ae7eb94a3db496"
     },
     {
       "path": "references/app-delivery.md",
-      "sha256": "7346a303888d5159f7db8a058e4e62da27291f8ec8a348a6ab4eb386d61fdde1"
+      "sha256": "da35926c20577b28e44f86479cb740641770af9b0281a8a0a99990a5c13410ce"
+    },
+    {
+      "path": "references/console-link.md",
+      "sha256": "5d618b34ed2b2fa27a7fb6094a0efa119843c444ae05183875615230238d686a"
     },
     {
       "path": "references/credential-hygiene.md",
-      "sha256": "46a58b75f7b45e5d31685e0e63d66224d636aece5ce4db75dffd3111884713e0"
+      "sha256": "b6fd91967f646159343032328cddb75153ea35403e0f143b19b2471b18a76a36"
     },
     {
       "path": "references/end-user-auth.md",
@@ -31,11 +35,11 @@
     },
     {
       "path": "references/expert-operations.md",
-      "sha256": "9cd59f6e38a261a2af9276df438490d24c0b701e26632ff1ac0c5ebe3ed7b224"
+      "sha256": "40fb6b7dd4b3086f054c8cd9fb68c59b3a451eacb9087bc01ce707be26eea26e"
     },
     {
       "path": "references/frontdoor.md",
-      "sha256": "1718fe6056d831c95d9e6cea1104653c77861a7935279a1949b6cf8f6286f9cf"
+      "sha256": "944a3a3db4dde977a876aaa196116b7177919b0183a46326816d52de04d16f1c"
     },
     {
       "path": "references/frontend-starter.md",
@@ -43,7 +47,7 @@
     },
     {
       "path": "references/generated/agent-spec-v2.generated.md",
-      "sha256": "84b1c052057236839c738df9f4e439f1ea306828a2441eb47bb6269bf30bd04b"
+      "sha256": "0753ccd0372a5133034fceccaf5c717e1d99464d67b97efd8fc6465455bd9619"
     },
     {
       "path": "references/generated/bounded-prospects/README.md",
@@ -55,11 +59,11 @@
     },
     {
       "path": "references/generated/bounded-prospects/agents/prospects/agent-spec.json",
-      "sha256": "8b07c21c7b263535f7b23a7bdd4ec80c9a3bf6b7703b9ae8c9fb3309273b2268"
+      "sha256": "2ab682a6ff0989a42bcc6e97eccf3fabc399cc3d72793f7c930ffd5277fb98bc"
     },
     {
       "path": "references/generated/bounded-prospects/agents/prospects/tests/test-plan.json",
-      "sha256": "03666b01b66813e97ec341fb263e8fdc2e00ccf1d89599f85de55601c499fae6"
+      "sha256": "8ae9f9464842f10b5e2eff7a4ea38f89b17911e26db28bfffe40a339fbade8fc"
     },
     {
       "path": "references/generated/bounded-prospects/agents/prospects/workflows/analyze-prospects.json",
@@ -131,7 +135,7 @@
     },
     {
       "path": "references/generated/manifest.json",
-      "sha256": "61e16169ac145ebe949d38985bed21206a7bd9d96a21bea32d0ca2c0ab232c07"
+      "sha256": "ff2292cf43aeafee73e5f40135f0c9b6a2defb155b3c460dc68b4623646af240"
     },
     {
       "path": "references/miniapp-ui.md",
@@ -139,7 +143,11 @@
     },
     {
       "path": "references/modules.md",
-      "sha256": "aa06537af0cc7255081d4714785d4a00787bf6136082e6c98dd4ceab6ea536e2"
+      "sha256": "0f97a8b746ab25e2a3d48655610423a184d6b687ac845950244fb47431e3e8de"
+    },
+    {
+      "path": "references/reliability.md",
+      "sha256": "d5bc483b0b5520dfb0369d1f78ea5ee8b7d4152f08330dc1ac31f00dd6b85b8e"
     }
   ]
 }

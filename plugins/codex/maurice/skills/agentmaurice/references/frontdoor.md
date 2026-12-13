@@ -6,12 +6,21 @@ inspect the public MCP surface, or execute an authorized resource through
 
 ## Public rail
 
-The front door is the MCP server `maurice` with exactly three public tools:
+The front door is the MCP server `maurice` with three core public tools:
 
 ```text
 maurice.search
 maurice.explain
 maurice.execute
+```
+
+When cross-One peer delegation (`remote_workflow_call`) is enabled, the front
+door also exposes three peer-Workflow extension tools:
+
+```text
+maurice.peer_workflows
+maurice.peer_workflow_call
+maurice.peer_workflow_status
 ```
 
 Use `search` to discover only references visible to the bearer. Use `explain`
@@ -22,6 +31,60 @@ execution requires an `idempotency_key`; reuse the same key when retrying the
 same operation, and pass `expected_plan_hash`
 when the caller is binding execution to a previously explained plan. Never
 choose an individual runtime step or bypass the declared adapter and its policy.
+
+### X1/X4 client modes and replay
+
+Codex and Claude Code must select one explicit mode before discovery:
+
+| Mode | Catalogue | Boundary |
+|---|---|---|
+| Personal MCP | `maurice.search`, `maurice.explain`, `maurice.execute` | Published Workflow already in the grant |
+| External Inception Builder | `inception_architecture_*`, `inception_agent_spec_*` | Authoring only; Builder gets no runtime right |
+| Application delegation | `inception_tasks_capabilities`, `inception_tasks_submit`, `inception_tasks_get`, `inception_tasks_events`, `inception_tasks_cancel` | Application-scoped Job/graph and published plan |
+
+For a simple Workflow, preserve the exact reference, validated input,
+`expected_plan_hash`, and stable `idempotency_key` across a retry:
+
+```text
+maurice.search -> maurice.explain -> maurice.execute
+```
+
+For an installed Module procedure, use `maurice.search` with
+`{"kind":["procedure"]}` under an explicit personal Application mandate.
+Copy the exact opaque `procedure:<agent>/<digest>` reference into
+`maurice.explain`. Check the input schema, limits and gesture policy.
+If approval is required or execution is unsupported, return to the person
+in Home. Otherwise send the same parameters, plan hash and operation key
+to `maurice.execute`. Repeat that exact request to follow the same
+`graph_id`. Check the receipt and `result.validated` before reporting
+a complete result. `result.business` links each safe output to its
+`node_key` and `job_id`. The server reserves one workflow unit per node
+on each bounded mandate in the chain. A retry consumes no additional unit.
+
+Use Application delegation for a free plan. With an authorized Application
+key you can also run a procedure. Pass
+`--procedure <installed-reference.json>` in place of `--plan <plan.json>`.
+Select a reference from the target installation. A stale version or digest
+requires a fresh review. The application endpoint `GET /api/v2/applications/{key}/procedures`
+also returns a `procedure_id` for the scoped `POST /procedures/{procedure_id}/invoke`
+operation under the same Application.
+
+For a complete plan, the public CLI equivalent is:
+
+```bash
+maurice job --as-application <application-key-name> graph submit \
+  --agent <agent-id> --plan <plan.json> \
+  --idempotency-key <stable-key> --json
+maurice job --as-application <application-key-name> graph get <graph-id> --json
+maurice job --as-application <application-key-name> graph events <graph-id> \
+  --after <sequence> --json
+```
+
+`pending` and `awaiting_approval` require the human surface returned by One;
+never click or create a replacement key. Resume with the same reference,
+input, plan hash, key, and event cursor. Read structured output and its receipt
+before claiming a business result. `completed` on an approval card is not a
+business result; `failed`, `cancelled`, and `blocked` remain distinct.
 
 `search` uses bounded local lexical matching over authorized resource
 references, titles, and descriptions. It does not use embeddings or an LLM.
@@ -280,17 +343,20 @@ Applications. This no-account path is distinct from the Hanko path below.
 
 The creation form lists the authorized operations explicitly. Omitted `effects`
 keeps the existing `workflow_run` default; old grants gain no new effect.
-`--effects workflow_run,approve_plan,expense_note` selects only the named
-operations. Local grants use `personal` approval only. An exact Workflow or
+`--effects workflow_run,approve_plan,expense_note,remote_workflow_call` selects
+only the named operations (`remote_workflow_call` authorizes invoking published
+peer Workflows across Ones). Local grants use `personal` approval only. An exact Workflow or
 Application scope cannot silently become a Studio authoring scope.
 For `expense_note`, require finite positive `--max-effects`, positive
 `--expense-per-use-max-minor` (at most 1000000000), and
 `--expense-currency EUR` (three uppercase letters). Minor units are explicit:
 100 EUR minor units means one euro. Recording a note never makes a payment.
 The generic `request:approve_plan` cannot stand in for the native plan adapter.
-`request:oauth_connect` and `request:secret_input` currently refuse execution
-without an attested collector; discovering their type grants no collection
-permission. Do not claim those providers are connected.
+`request:secret_input` supports `--secret-ref` (to target an explicit secret
+reference) and `--concierge` (to route collection through the attested concierge
+surface); never pass or echo raw secret values. `request:oauth_connect` still
+refuses execution without an attested collector; discovering its type grants no
+collection permission. Do not claim those providers are connected.
 All selected effects share the quota; discovery/read-only permission creates
 no execution capability. Never create another grant to evade a spent budget.
 
@@ -318,12 +384,48 @@ endpoint must be literal loopback HTTP or verified HTTPS at `/mcp/maurice`
 and no environment proxy. Never disable certificate validation or publish a
 workstation to imitate a VM.
 
-For MauriceCLI API calls to a private-CA deployment, set
+For `maurice` CLI API calls to a private-CA deployment, set
 `MAURICE_TLS_CA_FILE=<private-ca-pem>` for that process. The client appends this
 CA to system roots, verifies the hostname, preserves the normal environment
 proxy, and refuses a missing or invalid PEM before networking. This option
 does not alter system trust or configure the MCP stdio bridge, whose transport
 remains separate. Never substitute an insecure TLS flag.
+
+## Share a static Workflow between Ones
+
+Use the One that publishes the Workflow on an Application surface. For a
+Console organization, open the One's **Settings** and select **Share a Workflow
+in this organization**. Verify the enrolled owner's identity, enter the
+caller's exact `did:key`, and preview the Workflow, caller, tools and duration.
+The preview lists violated static rules and does not open access. The
+organization operator must attest its `capability_ref` before confirmation.
+
+From the publishing One, run `maurice peer allow <node> --workflow <id>
+--organization-workflow --preview-publication --json` to obtain the publication
+and confirmation references. Use `--application <application-id>` if several
+Applications publish the Workflow, and `--expires 7d` for a seven-day grant
+(the default lasts until revoked). Keep those options on both commands. After
+human review, repeat the same caller,
+Workflow, Application and duration. Replace `--preview-publication` with
+`--publication-capability-ref <capability-ref> --confirmation-ref <confirmation-ref>`.
+For another node of the same account, omit `--organization-workflow`, preview
+with `--preview --json` and confirm with `--expected-capability-ref <capability-ref>
+--confirmation-ref <confirmation-ref>`. Re-preview and review any change. A
+Workflow publication does not grant an assistant permission to invoke it.
+
+An assistant authorized with the `remote_workflow_call` effect uses the three
+front-door extension tools: `maurice.peer_workflows` to list published remote
+Workflows visible to its grant, `maurice.peer_workflow_call` to invoke a
+published peer Workflow, and `maurice.peer_workflow_status` to check the remote
+execution status.
+
+To manage scoped service delegations on the front door explicitly, use:
+
+```bash
+maurice frontdoor services-delegation issue ...
+maurice frontdoor services-delegation inspect ...
+maurice frontdoor services-delegation revoke ...
+```
 
 ## Bounded Doctor check
 
@@ -344,6 +446,8 @@ from human output. `ok: true` proves local reachability and the expected
 catalogue only. It does not call a Workflow or prove
 the whole assistant-to-runtime path. If either option is omitted, the check is
 not run or is invalid; do not silently fall back to an environment token.
+`maurice doctor` exits non-zero when any check fails, including the front
+door; the JSON still lists every check, with top-level `ok` and `problems`.
 
 For HTTPS, also read `vm_profile_readiness.checked`, `ok`, and `public_ready`.
 This is separate from the MCP catalogue. A positive result requires fresh,
