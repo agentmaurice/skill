@@ -9,7 +9,7 @@ portée, la version publiée et la révocation à chaque effet.
 
 | Mode | Connexion | Catalogue attendu | Usage |
 |---|---|---|---|
-| MCP personnel | `maurice.search`, `maurice.explain`, `maurice.execute` | trois outils front door | Workflow ou procédure publiée déjà autorisée |
+| MCP personnel | `maurice.search`, `maurice.explain`, `maurice.execute` | trois outils front door | Workflow publié déjà autorisé |
 | External Inception Builder | bootstrap `amb_…` via le client MCP | outils `inception_architecture_*` et `inception_agent_spec_*` | authoring et plan Agent Spec ; aucun droit runtime ajouté |
 | Délégation Application | clé `X-API-Key` d’une Application | `inception_tasks_capabilities`, `inception_tasks_submit`, `inception_tasks_get`, `inception_tasks_events`, `inception_tasks_cancel` | Job/graph durable et plan complet autorisé |
 
@@ -76,15 +76,16 @@ Workflows publiés, le budget, le délai, les nœuds et les approbations.
 
 ## Rejeu sans secret
 
-Le harnais local du ticket est `/Users/mikaelmorvan/.maurice/work-artifacts/AGENT-2506/calc.py`.
-Depuis ce dossier, les commandes de qualification sont :
+Depuis la racine du dépôt chatserver, préparer le One jetable décrit dans
+`scripts/agentjob-qualification/AGENT-2506.md`. Le parcours de délégation
+exerce la CLI et MCP dans une même session de test.
 
 ```bash
-python3 calc.py cli
-python3 calc.py mcp
+python3 -B scripts/agentjob-qualification/delegation.py --sandbox "$sandbox" --port "$PORT" --application admission-app
+python3 -B scripts/agentjob-qualification/campaign.py --sandbox "$sandbox" --port "$PORT"
 ```
 
-Le harnais masque les clés avant affichage et vérifie le rejeu idempotent, la
-lecture du graphe, les événements, l’annulation, la révocation et l’expiration.
-Une connexion indisponible ou un refus est une preuve négative, pas un succès
-partiel. La qualification réelle doit conserver le reçu et le code de sortie.
+Conserver les clés dans le répertoire privé du banc. Vérifier le même
+identifiant après rejeu et la conformité du rapport aux données de test.
+Le parcours personnel est limité au Workflow couvert par le mandat.
+Une procédure de Module utilise la délégation de l’Application.

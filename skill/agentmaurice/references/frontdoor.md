@@ -38,7 +38,7 @@ Codex and Claude Code must select one explicit mode before discovery:
 
 | Mode | Catalogue | Boundary |
 |---|---|---|
-| Personal MCP | `maurice.search`, `maurice.explain`, `maurice.execute` | Published Workflow/procedure already in the grant |
+| Personal MCP | `maurice.search`, `maurice.explain`, `maurice.execute` | Published Workflow already in the grant |
 | External Inception Builder | `inception_architecture_*`, `inception_agent_spec_*` | Authoring only; Builder gets no runtime right |
 | Application delegation | `inception_tasks_capabilities`, `inception_tasks_submit`, `inception_tasks_get`, `inception_tasks_events`, `inception_tasks_cancel` | Application-scoped Job/graph and published plan |
 
@@ -48,6 +48,14 @@ For a simple Workflow, preserve the exact reference, validated input,
 ```text
 maurice.search -> maurice.explain -> maurice.execute
 ```
+
+Use Application delegation for a free plan or an installed Module procedure.
+A personal Workflow grant does not cover a graph. For a procedure, pass
+`--procedure <installed-reference.json>` in place of `--plan <plan.json>`.
+Select a reference from the target installation. A stale version or digest
+requires a fresh review. The application endpoint `GET /api/v2/applications/{key}/procedures`
+also returns a `procedure_id` for the scoped `POST /procedures/{procedure_id}/invoke`
+operation under the same Application.
 
 For a complete plan, the public CLI equivalent is:
 

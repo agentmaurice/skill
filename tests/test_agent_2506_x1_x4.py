@@ -20,8 +20,8 @@ class Agent2506ExamplesTest(unittest.TestCase):
             "awaiting_approval",
             "sequence",
             "structured_content",
-            "python3 calc.py cli",
-            "python3 calc.py mcp",
+            "scripts/agentjob-qualification/delegation.py",
+            "scripts/agentjob-qualification/campaign.py",
         ):
             self.assertIn(required, text)
 
