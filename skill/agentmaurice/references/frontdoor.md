@@ -32,6 +32,60 @@ same operation, and pass `expected_plan_hash`
 when the caller is binding execution to a previously explained plan. Never
 choose an individual runtime step or bypass the declared adapter and its policy.
 
+### X1/X4 client modes and replay
+
+Codex and Claude Code must select one explicit mode before discovery:
+
+| Mode | Catalogue | Boundary |
+|---|---|---|
+| Personal MCP | `maurice.search`, `maurice.explain`, `maurice.execute` | Published Workflow already in the grant |
+| External Inception Builder | `inception_architecture_*`, `inception_agent_spec_*` | Authoring only; Builder gets no runtime right |
+| Application delegation | `inception_tasks_capabilities`, `inception_tasks_submit`, `inception_tasks_get`, `inception_tasks_events`, `inception_tasks_cancel` | Application-scoped Job/graph and published plan |
+
+For a simple Workflow, preserve the exact reference, validated input,
+`expected_plan_hash`, and stable `idempotency_key` across a retry:
+
+```text
+maurice.search -> maurice.explain -> maurice.execute
+```
+
+For an installed Module procedure, use `maurice.search` with
+`{"kind":["procedure"]}` under an explicit personal Application mandate.
+Copy the exact opaque `procedure:<agent>/<digest>` reference into
+`maurice.explain`. Check the input schema, limits and gesture policy.
+If approval is required or execution is unsupported, return to the person
+in Home. Otherwise send the same parameters, plan hash and operation key
+to `maurice.execute`. Repeat that exact request to follow the same
+`graph_id`. Check the receipt and `result.validated` before reporting
+a complete result. `result.business` links each safe output to its
+`node_key` and `job_id`. The server reserves one workflow unit per node
+on each bounded mandate in the chain. A retry consumes no additional unit.
+
+Use Application delegation for a free plan. With an authorized Application
+key you can also run a procedure. Pass
+`--procedure <installed-reference.json>` in place of `--plan <plan.json>`.
+Select a reference from the target installation. A stale version or digest
+requires a fresh review. The application endpoint `GET /api/v2/applications/{key}/procedures`
+also returns a `procedure_id` for the scoped `POST /procedures/{procedure_id}/invoke`
+operation under the same Application.
+
+For a complete plan, the public CLI equivalent is:
+
+```bash
+maurice job --as-application <application-key-name> graph submit \
+  --agent <agent-id> --plan <plan.json> \
+  --idempotency-key <stable-key> --json
+maurice job --as-application <application-key-name> graph get <graph-id> --json
+maurice job --as-application <application-key-name> graph events <graph-id> \
+  --after <sequence> --json
+```
+
+`pending` and `awaiting_approval` require the human surface returned by One;
+never click or create a replacement key. Resume with the same reference,
+input, plan hash, key, and event cursor. Read structured output and its receipt
+before claiming a business result. `completed` on an approval card is not a
+business result; `failed`, `cancelled`, and `blocked` remain distinct.
+
 `search` uses bounded local lexical matching over authorized resource
 references, titles, and descriptions. It does not use embeddings or an LLM.
 Its response includes `search_mode: local_lexical`, `limit: 50`, and

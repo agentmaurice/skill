@@ -51,3 +51,8 @@ indique que le paquet connecté doit être installé depuis le catalogue AM.
 L'approbation humaine reste distincte du mandat de l'assistant. Ne demande
 jamais de secret dans le chat, ne copie pas de jeton dans un fichier partagé,
 et n'auto-approuve aucune opération.
+
+Pour un exemple complet Codex et un plan Claude Code, utilise la qualification
+X1/X4 du dépôt source. Le chemin MCP reste `search` → `explain` → `execute` ;
+un plan libre nécessite la délégation Application et ses outils
+`inception_tasks_*`.

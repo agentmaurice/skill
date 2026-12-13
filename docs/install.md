@@ -71,3 +71,6 @@ One et ne donne aucun droit supplémentaire sur l’instance.
 
 Les anciens parcours explicites CLI, External Inception et le packaging de
 développement sont conservés dans [l’installation avancée](advanced-install.md).
+
+Pour choisir le mode et rejouer un Workflow ou un plan depuis Codex ou Claude
+Code, voir la [qualification X1/X4](qualification/AGENT-2506-x1-x4.md).
