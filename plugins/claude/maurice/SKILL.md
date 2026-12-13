@@ -161,3 +161,8 @@ publique validée, sans credential. Après une création d’Agent ayant déjà
 initialisé sa Spec, préférer `maurice build pull` / `maurice_build_pull` à une
 seconde initialisation. Un dossier vide exige `agent_id`, `agent_alias` et
 `env` explicites ; le serveur fournit les fichiers et leur classification.
+
+Les exemples X1/X4 testables pour Codex et Claude Code, le choix entre front
+door, Builder et délégation Application, ainsi que la reprise d’un Job sont
+dans `docs/qualification/AGENT-2506-x1-x4.md` du dépôt source. La présence de
+ce guide ne constitue pas une qualification runtime.

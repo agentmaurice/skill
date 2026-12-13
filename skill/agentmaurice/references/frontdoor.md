@@ -32,6 +32,40 @@ same operation, and pass `expected_plan_hash`
 when the caller is binding execution to a previously explained plan. Never
 choose an individual runtime step or bypass the declared adapter and its policy.
 
+### X1/X4 client modes and replay
+
+Codex and Claude Code must select one explicit mode before discovery:
+
+| Mode | Catalogue | Boundary |
+|---|---|---|
+| Personal MCP | `maurice.search`, `maurice.explain`, `maurice.execute` | Published Workflow/procedure already in the grant |
+| External Inception Builder | `inception_architecture_*`, `inception_agent_spec_*` | Authoring only; Builder gets no runtime right |
+| Application delegation | `inception_tasks_capabilities`, `inception_tasks_submit`, `inception_tasks_get`, `inception_tasks_events`, `inception_tasks_cancel` | Application-scoped Job/graph and published plan |
+
+For a simple Workflow, preserve the exact reference, validated input,
+`expected_plan_hash`, and stable `idempotency_key` across a retry:
+
+```text
+maurice.search -> maurice.explain -> maurice.execute
+```
+
+For a complete plan, the public CLI equivalent is:
+
+```bash
+maurice job --as-application <application-key-name> graph submit \
+  --agent <agent-id> --plan <plan.json> \
+  --idempotency-key <stable-key> --json
+maurice job --as-application <application-key-name> graph get <graph-id> --json
+maurice job --as-application <application-key-name> graph events <graph-id> \
+  --after <sequence> --json
+```
+
+`pending` and `awaiting_approval` require the human surface returned by One;
+never click or create a replacement key. Resume with the same reference,
+input, plan hash, key, and event cursor. Read structured output and its receipt
+before claiming a business result. `completed` on an approval card is not a
+business result; `failed`, `cancelled`, and `blocked` remain distinct.
+
 `search` uses bounded local lexical matching over authorized resource
 references, titles, and descriptions. It does not use embeddings or an LLM.
 Its response includes `search_mode: local_lexical`, `limit: 50`, and
