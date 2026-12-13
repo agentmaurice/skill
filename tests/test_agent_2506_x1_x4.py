@@ -13,6 +13,7 @@ class Agent2506ExamplesTest(unittest.TestCase):
             "maurice.search",
             "maurice.explain",
             "maurice.execute",
+            "graph_id", "result.validated", "result.business", "external_clients.py",
             "inception_tasks_capabilities",
             "inception_tasks_cancel",
             "expected_plan_hash",

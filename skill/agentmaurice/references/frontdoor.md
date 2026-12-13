@@ -49,8 +49,20 @@ For a simple Workflow, preserve the exact reference, validated input,
 maurice.search -> maurice.explain -> maurice.execute
 ```
 
-Use Application delegation for a free plan or an installed Module procedure.
-A personal Workflow grant does not cover a graph. For a procedure, pass
+For an installed Module procedure, use `maurice.search` with
+`{"kind":["procedure"]}` under an explicit personal Application mandate.
+Copy the exact opaque `procedure:<agent>/<digest>` reference into
+`maurice.explain`. Check the input schema, limits and gesture policy.
+If approval is required or execution is unsupported, return to the person
+in Home. Otherwise send the same parameters, plan hash and operation key
+to `maurice.execute`. Repeat that exact request to follow the same
+`graph_id`. Check the receipt and `result.validated` before reporting
+a complete result. `result.business` links each safe output to its
+`node_key` and `job_id`. The server reserves one workflow unit per node
+on each bounded mandate in the chain. A retry consumes no additional unit.
+
+Use Application delegation for a free plan. With an authorized Application
+key you can also run a procedure. Pass
 `--procedure <installed-reference.json>` in place of `--plan <plan.json>`.
 Select a reference from the target installation. A stale version or digest
 requires a fresh review. The application endpoint `GET /api/v2/applications/{key}/procedures`

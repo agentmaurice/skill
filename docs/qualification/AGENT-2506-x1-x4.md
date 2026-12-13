@@ -9,7 +9,7 @@ portée, la version publiée et la révocation à chaque effet.
 
 | Mode | Connexion | Catalogue attendu | Usage |
 |---|---|---|---|
-| MCP personnel | `maurice.search`, `maurice.explain`, `maurice.execute` | trois outils front door | Workflow publié déjà autorisé |
+| MCP personnel | `maurice.search`, `maurice.explain`, `maurice.execute` | trois outils front door | Workflow ou procédure publiée sous mandat explicite |
 | External Inception Builder | bootstrap `amb_…` via le client MCP | outils `inception_architecture_*` et `inception_agent_spec_*` | authoring et plan Agent Spec ; aucun droit runtime ajouté |
 | Délégation Application | clé `X-API-Key` d’une Application | `inception_tasks_capabilities`, `inception_tasks_submit`, `inception_tasks_get`, `inception_tasks_events`, `inception_tasks_cancel` | Job/graph durable et plan complet autorisé |
 
@@ -87,5 +87,29 @@ python3 -B scripts/agentjob-qualification/campaign.py --sandbox "$sandbox" --por
 
 Conserver les clés dans le répertoire privé du banc. Vérifier le même
 identifiant après rejeu et la conformité du rapport aux données de test.
-Le parcours personnel est limité au Workflow couvert par le mandat.
-Une procédure de Module utilise la délégation de l’Application.
+
+## Demander une procédure à Codex ou à Claude Code
+
+```text
+Recherche les procédures de campagne visibles dans mon Application.
+Fais expliquer la procédure installée avec la région Finistère.
+Résume le résultat attendu, les limites et la décision demandée.
+Si le mandat le permet, utilise la référence, les paramètres et le hash
+inchangés, avec la clé campagne-exemple-1. Retrouve le graphe en répétant
+la même opération. Donne-moi les deux brouillons sans les envoyer.
+```
+
+Pour le MCP personnel, employer `kind: ["procedure"]` puis la référence opaque
+de la découverte. Respecter `execution_supported` et `gesture_policy`. Un accord
+requis doit être donné par la personne. Une unité par Workflow est réservée
+sur chaque quota borné à l’admission, sans nouveau débit au rejeu. Contrôler
+`graph_id`, le reçu et `result.validated` avant de présenter `result.business`.
+Un plan libre exige la délégation d’Application.
+
+La qualification locale de la délégation utilise les exécutables Codex et Claude
+Code et un modèle de test en boucle locale. Depuis le banc de test du pilote,
+lancer `scripts/agentjob-qualification/external_clients.py` avec les mêmes options
+`--sandbox` et `--port` puis `--client codex` ou `--client claude`. Le test exige
+les cinq appels réussis sur One et reprend une session MCP avant la lecture des
+événements. Il vérifie le protocole et les droits de l’Application. Il ne mesure
+pas la qualité de sélection d’un modèle génératif.

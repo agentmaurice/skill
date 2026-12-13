@@ -3,7 +3,7 @@
   "name": "agentmaurice",
   "version": "2.0.47",
   "contract_bundle_sha256": "1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85",
-  "content_hash": "abd4ede59d2d61f361b92533b0f017d548c8334778978804726d3afb8bc7eea5",
+  "content_hash": "c80d6790d45e5196eca5f59b7ee79c43a9f84e1f42c47643f631bf6701458f60",
   "files": [
     {
       "path": "SKILL.md",
@@ -39,7 +39,7 @@
     },
     {
       "path": "references/frontdoor.md",
-      "sha256": "d7e08bec8ecc870c304c9b529ae77ee78ba8e584adda0d0838371a28da132e9a"
+      "sha256": "944a3a3db4dde977a876aaa196116b7177919b0183a46326816d52de04d16f1c"
     },
     {
       "path": "references/frontend-starter.md",
