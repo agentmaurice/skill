@@ -47,6 +47,26 @@ canonicalized. Metadata is preserved by pull, plan, apply, and round-trip; it
 must not be used to hide runtime behavior that belongs in explicit Workflow
 fields.
 
+## Workflow loops and authoring notes
+
+A `for_each` action takes `max_items` from 1 to 1,000 (required, never
+truncating), an optional `max_concurrency` from 1 to 10 and at most `max_items`
+(default 1), and `on_item_error`. With `fail` (default) the loop stops at the
+first failure after the in-flight children finish. With `continue` the output is
+an array with one envelope per item: `{"ok": true, "output": ...}` or
+`{"ok": false, "error": {"code": "...", "message": "..."}}`; read `ok` before
+using `output`.
+
+- Keep items small: the Workflow state is size-guarded (about 16 MiB), so pass
+  identifiers or short records, not documents.
+- Put the loop body in one child Workflow called with `workflow_call`.
+- `llm_reasoning_effort` is checked against the catalog for hosted models.
+- Defaults declared in the input schema are applied to the Workflow input.
+- Never pass an API key as Workflow input; use a secret reference.
+- Test with `maurice test workflow call` (`--async`, `--timeout`, `--no-wait`
+  for long runs) and read a run with
+  `maurice workflow execution inspect --format text`.
+
 When a MiniApp causes a business side effect, call a Workflow. Keep business
 logic, retry policy, authorization, and observability in that Workflow rather
 than duplicating them in the MiniApp event handler.

@@ -1,9 +1,9 @@
 {
   "schema_version": "agentmaurice.skill/v2",
   "name": "agentmaurice",
-  "version": "2.0.47",
-  "contract_bundle_sha256": "1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85",
-  "content_hash": "c80d6790d45e5196eca5f59b7ee79c43a9f84e1f42c47643f631bf6701458f60",
+  "version": "2.0.48",
+  "contract_bundle_sha256": "fce7d20aa3deb998e2c705f3efe9b4b702de6bdd25852d66c85e2c9624bd78f3",
+  "content_hash": "cc68a2b461eb3b9b04b1157f90e927687ff576a83f02ee1961bea0555dbd8315",
   "files": [
     {
       "path": "SKILL.md",
@@ -15,7 +15,7 @@
     },
     {
       "path": "references/agent-spec-v2.md",
-      "sha256": "f8bd5a5d9b74c6ceb5e1b5c40107e12b266490c10ebe1c6a74ae7eb94a3db496"
+      "sha256": "55b01db67d0964d54b1bd727d71aa93498ab4af5c09eefaf90145a2e70cf51d3"
     },
     {
       "path": "references/app-delivery.md",
@@ -47,7 +47,7 @@
     },
     {
       "path": "references/generated/agent-spec-v2.generated.md",
-      "sha256": "0753ccd0372a5133034fceccaf5c717e1d99464d67b97efd8fc6465455bd9619"
+      "sha256": "b917cebeda8ae4ce5aec83e00d43c9e40c629562c5af46326026fd80e89de1c1"
     },
     {
       "path": "references/generated/bounded-prospects/README.md",
@@ -135,7 +135,7 @@
     },
     {
       "path": "references/generated/manifest.json",
-      "sha256": "ff2292cf43aeafee73e5f40135f0c9b6a2defb155b3c460dc68b4623646af240"
+      "sha256": "c35c2eac3d3ca42fc3a90d75fbc8dd3120dc3bea4db73405fded6ecc54ff9f21"
     },
     {
       "path": "references/miniapp-ui.md",

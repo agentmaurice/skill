@@ -2,7 +2,7 @@
 
 > Généré par `tools/contract_tool.py`. Ne pas modifier à la main.
 
-Bundle SHA-256 : `1811f80bc0a902cc22c57ab5911d76534c65c2179b4dbfd139a0e8e014bd0f85`
+Bundle SHA-256 : `fce7d20aa3deb998e2c705f3efe9b4b702de6bdd25852d66c85e2c9624bd78f3`
 
 Charge le schéma ou l'exemple exact avec `maurice spec schema <contrat>` et
 `maurice spec example <contrat>`. Les copies ci-dessous sont validées à chaque génération.
@@ -25,7 +25,7 @@ question : choix, score ou noul calibré en un appel System One ; state court, c
 decision : selector.mode=input pour une valeur structurée, ou llm avec llm_prompt et llm_model portable slug:model ; child_input transmet un objet au fils.
 Le sélecteur LLM utilise une température zéro et un enum fermé ; réponse invalide ou confiance sous min_confidence => fallback. Une erreur provider reste un échec visible.
 confidence_kind distingue self_reported et none ; ne jamais présenter une confiance JSON auto-déclarée comme calibrée. Doctor avertit lorsqu'un seuil porte sur cette confiance.
-for_each : liste structurée, max_items de 1 à 100, exécution séquentielle sans troncature.
+for_each : liste structurée, max_items obligatoire de 1 à 1000, jamais de troncature ; max_concurrency facultatif de 1 à 10 et au plus max_items (1 par défaut) ; on_item_error fail (défaut, arrêt au premier échec après attente des enfants en vol) ou continue (une enveloppe {ok, output} ou {ok: false, error: {code, message}} par item).
 output est requis avec output_schema ; llm_response_schema est requis avec le format JSON.
 Ne pas contourner decision ou for_each par une boucle JavaScript callRecipe.
 Le schéma embarqué est normatif. La référence Skill ne doit jamais inventer un champ
