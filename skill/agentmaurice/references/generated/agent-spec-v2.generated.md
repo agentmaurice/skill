@@ -2,7 +2,7 @@
 
 > Généré par `tools/contract_tool.py`. Ne pas modifier à la main.
 
-Bundle SHA-256 : `27f993700f19a45255f4fb47d9ef1183d94154126154cf83ad99e6f470338e61`
+Bundle SHA-256 : `e79cb5b99f82bd7c7adea843a22a6e40a91a06c65012530e0214501bf0e1ba2a`
 
 Charge le schéma ou l'exemple exact avec `maurice spec schema <contrat>` et
 `maurice spec example <contrat>`. Les copies ci-dessous sont validées à chaque génération.
@@ -26,7 +26,6 @@ decision : selector.mode=input pour une valeur structurée, ou llm avec llm_prom
 Le sélecteur LLM utilise une température zéro et un enum fermé ; réponse invalide ou confiance sous min_confidence => fallback. Une erreur provider reste un échec visible.
 confidence_kind distingue self_reported et none ; ne jamais présenter une confiance JSON auto-déclarée comme calibrée. Doctor avertit lorsqu'un seuil porte sur cette confiance.
 for_each : liste structurée, max_items obligatoire de 1 à 1000, jamais de troncature ; max_concurrency facultatif de 1 à 10 et au plus max_items (1 par défaut) ; on_item_error fail (défaut, arrêt au premier échec après attente des enfants en vol) ou continue (une enveloppe {ok, output} ou {ok: false, error: {code, message}} par item).
-Entrée secrète : sur une propriété de premier niveau de type string de input_schema, `writeOnly: true` ; la valeur (8 caractères au moins) reste utilisable par les étapes et les enfants, mais n'apparaît en clair dans aucune réponse, erreur, trace, journal, événement ou webhook. Elle reste en clair dans l'état persistant de l'exécution : pour un secret durable, utiliser $binding ou le MCP api.
 llm_call : llm_model est un identifiant littéral ou une référence complète à une entrée string (`{{ modele }}`, pas de texte mêlé) ; borner l'entrée par un enum de modèles autorisés, sinon le Doctor émet llm_model_dynamic (coût et capacités non vérifiables à l'apply).
 output est requis avec output_schema ; llm_response_schema est requis avec le format JSON.
 Ne pas contourner decision ou for_each par une boucle JavaScript callRecipe.

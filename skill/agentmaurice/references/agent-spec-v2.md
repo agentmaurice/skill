@@ -62,13 +62,7 @@ using `output`.
 - Put the loop body in one child Workflow called with `workflow_call`.
 - `llm_reasoning_effort` is checked against the catalog for hosted models.
 - Defaults declared in the input schema are applied to the Workflow input.
-- A Workflow input that is a secret (an API key, a token) goes in a top-level
-  `string` property of `input_schema` marked `writeOnly: true`. Its value
-  (8 characters at least) stays usable by the steps and by child Workflows, and
-  is replaced by `***` in every response, error, log, trace, event and webhook.
-  Limit: it is stored in clear in the execution state and archive, and OpenTelemetry
-  attributes are not masked. For a durable or shared secret, use a `$binding`
-  or a secret reference, never a literal in the spec.
+- Never pass an API key as Workflow input; use a secret reference.
 - `llm_model` on `llm_call` is a literal, or a whole reference to a string input
   (`{{ modele }}`, no mixed text such as `hosted:{{ m }}`). Bound that input with
   an `enum` of allowed models: without it Doctor warns `llm_model_dynamic`
